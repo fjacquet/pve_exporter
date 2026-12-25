@@ -146,7 +146,10 @@ clusters:
 	t.Cleanup(func() {
 		cancel()
 		select {
-		case <-done:
+		case err := <-done:
+			if err != nil {
+				t.Errorf("run(): %v", err)
+			}
 		case <-time.After(15 * time.Second):
 			t.Error("run() did not return after context cancellation")
 		}
